@@ -81,17 +81,15 @@ Built a non-linear ensemble model to compare against Logistic Regression:
 
 | Model | Test Accuracy | Test ROC AUC | Notes |
 | --- | :---: | :---: | --- |
-| **Logistic Regression** | `[your value]` | **0.79** | Tuned threshold: `[best_threshold]` (precision > 50%) |
-| **Random Forest (Default)** | `[your value]` | `[your value]` | `random_state=42` |
-| **Random Forest (Tuned)** | `[your value]` | `[your value]` | 5-fold `GridSearchCV` optimizing `roc_auc` |
-
----
+| **Logistic Regression** | **0.823** | **0.79** | Default threshold (0.50): Precision `0.622`, Recall `0.247`, F1 `0.353` · Tuned threshold: `[best_threshold]` |
+| **Random Forest (Default)** | **0.865** | **0.8556** | `random_state=42` |
+| **Random Forest (Tuned)** | **0.8595** | **0.8686** | Best params: `max_depth=12`, `min_samples_leaf=4`, `min_samples_split=2`, `n_estimators=200` (5-fold `GridSearchCV`) |
 
 ## Repository Structure
 
 ```text
-├── Bank_Churn_Analysis.ipynb       # Full end-to-end analysis & modeling notebook
-├── Bank+Customer+Churn/
-│   ├── Bank_Churn_Messy.xlsx       # Original two-sheet raw workbook
-│   └── Bank_Churn_Cleaned.csv      # Cleaned, merged dataset (10,000 rows × 13 cols)
+├── Bank Churn Analysis.ipynb       # Full end-to-end analysis & modeling notebook
+├── Bank_Churn_Messy.xlsx           # Original two-sheet raw workbook
+├── Bank_Churn_Cleaned.csv          # Cleaned, merged dataset (10,000 rows × 13 cols)
 └── README.md
+
